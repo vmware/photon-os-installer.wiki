@@ -169,7 +169,7 @@ packagelist_file: packages_minimal.json
 ```
 
 ## `packagelist_files`
-Similar to `packagelist)file, but can set a list of multiple package list files.
+Similar to `packagelist_file`, but can set a list of multiple package list files.
 
 Example:
 ```yaml
