@@ -88,3 +88,22 @@ disks:
         filename: bigdisk.img
         size: 100000
 ```
+
+## 'eject_cdrom` (optional)
+- Eject or not cdrom after installation completed.
+  - **Boolean:** _true_ or _false_
+  - **Default value:** true
+
+Example:
+```yaml
+eject_cdrom: false
+```
+
+## `hostname` (optional)
+- Set target host name.
+  - **Default value:** "photon-_randomized-string_"
+
+Example:
+```yaml
+hostname: photon-machine
+```
