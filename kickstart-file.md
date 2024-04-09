@@ -11,10 +11,10 @@ Contains list of maps from source files (or directories) to destination files
 (directories) will be looked up in `search_path` list.
 
 Example:
-```
-    additional_files:
-        - resizefs.sh: /usr/local/bin/resizefs.sh
-        - resizefs.service: lib/systemd/system/resizefs.service
+```yaml
+additional_files:
+    - resizefs.sh: /usr/local/bin/resizefs.sh
+    - resizefs.service: lib/systemd/system/resizefs.service
 ```
 
 ## `additional_packages`
@@ -39,7 +39,7 @@ there EFI binaries including grub.efi
 settings without extra actions in the OS.
 
 Example:
-```
+```yaml
     bootmode: bios
 ```
 
@@ -51,23 +51,40 @@ Deprecated, use `disks`.
 
 - Target disks to install into. Contains a map of disk ids,
 exactly one of them has to be `default`. These can contain either devices
-such as `/dev/sda`, or filenames with sizes. The disk ids can
-be refered to in the `partitions` section, or the `default` will be used.
+such as `/dev/sda`, or filenames with sizes. Sizes are in MB units. The disk ids can
+be referred to in the `partitions` section, or the `default` will be used.
 
 Note that for a live (ISO) installation, you need to set a `device`'. Using
 `filename` is only useful when creating images (for example to create
 OVA images).
 
-Example:
-```
+Examples:
+```yaml
 disks:
     default:
         device: /dev/sda
 ```
 
 With a device path:
-```
+```yaml
 disks:
     default:
         device: /dev/disk/by-path/pci-0000:03:00.0-scsi-0:0:1:0
+```
+Using a disk image:
+```yaml
+disks:
+    default:
+        filename: rootdisk.img
+        size: 2048
+```
+Multiple disks:
+```yaml
+disks:
+    default:
+        filename: rootdisk.img
+        size: 2048
+    bigdisk
+        filename: bigdisk.img
+        size: 100000
 ```
