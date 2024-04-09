@@ -89,7 +89,7 @@ disks:
         size: 100000
 ```
 
-## 'eject_cdrom` (optional)
+## `eject_cdrom` (optional)
 - Eject or not cdrom after installation completed.
   - **Boolean:** _true_ or _false_
   - **Default value:** true
