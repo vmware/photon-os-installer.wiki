@@ -19,7 +19,7 @@ additional_files:
 
 ## `additional_packages`
 
-Same as `packages`
+Same as `packages`, see below.
 
 ## `additional_rpms_path` (optional)
 
@@ -160,21 +160,77 @@ ostree
     repo_ref: photon/4.0/x86_64/minimal
 ```
 
-## `packagelist_file` (optional if _"packages"_ set)
+## `packagelist_file`
 Contains file name which has list of packages to install.
 
 Example:
 ```yaml
-    packagelist_file: packages_minimal.json
+packagelist_file: packages_minimal.json
 ```
 
-## `packages` (optional if `packagelist_file` set)
+## `packagelist_files`
+Similar to `packagelist)file, but can set a list of multiple package list files.
+
+Example:
+```yaml
+packagelist_files:
+  - packages_minimal.json
+  - packages_stig.json
+```
+
+## `packages`
 Contains list of packages to install.
 
 Example:
 ```yaml
-    packages
-      - minimal
-      - linux
-      - initramfs
+packages
+  - minimal
+  - linux
+  - initramfs
+```
+
+## `partition_type` (optional)
+- Set partition table type. Supported values are: "gpt", "msdos".
+ - **Default value:** _"gpt"_
+
+Example:
+```yaml
+partition_type: msdos
+```
+
+### `partitions` (optional)
+- Contains list of partitions to create.
+- Each partition is a dictionary of the following items:
+ - `filesystem` (optional)
+  - Filesystem type.
+      - **Supported values:** `swap`, `ext4`, `vfat`, `xfs`, `btrfs`.
+    If not set `ext4` will be used.
+  - `disk_id` (_optional_)
+    If not set, the `default` from `disks` (see above) will be used.
+  - `mountpoint` (required for non "swap" partitions)
+    - Mount point for the partition.
+  - `size`:
+    - Exactly one of `size` or `sizepercent` (see below) is required.
+    - Size of the partition in MB. If 0 then partition is considered
+  as expansible to fill rest of the disk. Only one expansible
+  partition is allowed.
+  - `sizepercent`:
+    - Size of the partition in percent of the total disk space.
+    - Only one of `size` and `sizepercent` can be set per partition.
+
+Examples:
+
+```yaml
+partitions:
+    - mountpoint: /
+      size: 0
+      filesystem: ext4
+    - mountpoint: /boot
+      size: 128
+      filesystem: ext4
+    - mountpoint: /root
+      sizepercent: 5
+      filesystem: ext4
+    - sizepercent: 5
+      filesystem: swap
 ```
