@@ -96,7 +96,7 @@ disks:
 
 Example:
 ```yaml
-eject_cdrom: false
+eject_cdrom: False
 ```
 
 ## `hostname` (optional)
@@ -106,4 +106,75 @@ eject_cdrom: false
 Example:
 ```yaml
 hostname: photon-machine
+```
+
+## `live` (optional)
+- Should be set to false if target system will not be run on
+ host machine. When it set to false, installer will not add EFI boot
+ entries, and will not generate unique machine-id.
+  - **Boolean:** _false_ if "disk" is /dev/loop and _true_ otherwise.
+
+Example:
+ ```yaml
+live: False
+```
+
+## `log_level` (optional)
+- Set installer logging level.
+  - **Acceptable values:** _"error"_, _"warning"_, _"info"_, _"debug"_
+  - **Default value:** _"info"_
+
+```yaml
+log_level: debug
+```
+
+## `ostree` (optional)
+- Atomic flavour of Photon OS.
+- Define the type of repo data used for installing the OS
+- There are two type:
+  1. Default Repo(comes with ISO)
+  2. Custom Repo (Remote server)
+  - _"default_repo":_ (required)
+    - **Boolean:** _true_ or _false_
+      - _true_ : Default Repo is selected
+      - _false_: Custom Repo is selected
+    - **Default value:** _true_
+
+Example:
+```yaml
+ostree:
+    default_repo: True
+
+```
+  - `repo_url` (Required, Only If Custom Repo is selected)
+    - **Supported Values:** Valid "repo" URL of remote server where repo data exists
+  - `repo_ref` (Required, Only If Custom Repo is selected)
+    - **Supported Value:** Valid "ref" path which was mentioned for
+                           creation of Base Tree on remote server
+
+Example:
+```yaml
+ostree
+    default_repo: False,
+    repo_url: http://<ip>:<port>/repo
+    repo_ref: photon/4.0/x86_64/minimal
+```
+
+## `packagelist_file` (optional if _"packages"_ set)
+Contains file name which has list of packages to install.
+
+Example:
+```yaml
+    packagelist_file: packages_minimal.json
+```
+
+## `packages` (optional if `packagelist_file` set)
+Contains list of packages to install.
+
+Example:
+```yaml
+    packages
+      - minimal
+      - linux
+      - initramfs
 ```
