@@ -247,3 +247,47 @@ partitions:
     - sizepercent: 5
       filesystem: swap
 ```
+
+- `mkfs_options`: (optional)
+  - Additional parameters for the `mkfs` command as a string
+- `fs_options`: (optional)
+  - fs options to be passed to the mount command as a string
+
+Example:
+```yaml
+fs_options: nodev,noexec,nosuid
+```
+
+- `btrfs`: (optional)
+  - Creates `btrfs` volumes and subvolumes.
+  - Value is a dictionary with 1 required and 1 optional key.
+  - `label`: (optional)
+    - Name of the parent volume label.
+  - `subvols` (optional)
+    - Subvolumes inside parent volume.
+
+Example:
+```yaml
+        disk_id: default
+        partitions:
+            mountpoint: /
+            size: 0
+            filesystem: btrfs
+```
+Example to create subvols:
+```yaml
+    partitions:
+        mountpoint: /
+        size: 2048
+        filesystem: btrfs
+        btrfs:
+            label: main
+            subvols:
+                - name: rootfs
+                  mountpoint: /root
+                - name: home
+                  mountpoint: /home
+                  subvols:
+                      - name: dir
+                        mountpoint: dir1
+```
