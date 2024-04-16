@@ -324,3 +324,58 @@ partitions:
       fs_options:
           - noauto
 ```
+
+## `network`: (optional)
+Used to configure the network.
+
+- The syntax roughly follows the cloud-init or netplan configuration, but not all options are supported.
+
+ - `version`: Set to "2". If set to "1" the legacy config will be used, see below.
+
+ - `hostname`: set the host name.
+
+ - `ethernets` Settings for ethernet interfaces. Each interface has an 'id',
+    which can be any name which may be referenced for example for VLANs. Can
+    be the interface name.
+
+    - Within any `id`:
+
+      - `match` : set a way to match this interface. Can be 'name' or 'macaddress'.
+
+      - `dhcp4` : boolean, set to true or false
+
+      - `dhcp6` : boolean, set to true or false
+
+      - `accept-ra` : boolean, set to true or false. Whether to accept
+    Router Advertisement for IPv6.
+
+      - `addresses` : a list of ip addresses (IPv4 or IPv6) with cidr netmask.
+
+      - `gateway` : the default gateway.
+
+      - `nameservers` : a dictionary with "addresses" containing a list of name servers,
+    and "search" with a list of search domains.
+
+ - `vlans`: Settings for VLAN interfaces. Similar to _"ethernets"_ above,
+    but with these additional required settings:
+
+   - `id`: the VLAN id (integer in the range 1..4094)
+
+   - `link` : the id of the ethernet interface to use, from the "ethernets"
+    configured. Note that the interface needs a "name" (without wildcards) in it's "match".
+    For example `"match":"eth0"` is allowed, but `"match":"e*"` is not, or just a macaddress is not allowed.
+
+Example:
+```yaml
+network:
+    version: "2"
+    nameservers:
+        addresses:
+            - 8.8.8.8
+            - 8.8.4.4
+    ethernets:
+        id0:
+            match:
+                name: eth0
+            dhcp4: True
+```
