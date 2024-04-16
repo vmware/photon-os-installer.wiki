@@ -99,6 +99,19 @@ Example:
 eject_cdrom: False
 ```
 
+## `docker` (optional)
+Allows installation of docker images. Contain a dictionary with one item `images`, which contains a list of configurations. Each configuration items contains a dict with the required field `method`, which can set to either `pull` or `load`. If the method is `load`, the configuration requires another field `filename` containing an absolute path or a relative path from the current working directory to a docker image that was created using `docker save`. If the method is `pull`, the configuration requires another field `image` containg a docker image name that will be pulled using `docker pull` from a docker registry.
+
+Example:
+```
+docker:
+    images:
+        - method: pull
+          name: photon:5.0
+        - method: load
+          filename: photon-installer.tar
+```
+
 ## `hostname` (optional)
 - Set target host name.
   - **Default value:** "photon-_randomized-string_"
