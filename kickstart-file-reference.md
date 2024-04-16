@@ -299,7 +299,8 @@ Example to create subvols:
       - Several partitions may have same "vg_name"
     - `lv_name` (required)
       - Unique logical volume name of the partition.
-Example:
+
+Example, also showing partitions on multiple disks:
 ```yaml
 partitions:
     - mountpoint: /boot
