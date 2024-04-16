@@ -291,3 +291,35 @@ Example to create subvols:
                       - name: dir
                         mountpoint: dir1
 ```
+ - `lvm`: (optional)
+    - Will logical volume (LVM) for this partition.
+    - Value is a dictionary with 2 required keys:
+    - _`vg_name` (required)
+      - Name of a virtual group to put current partition into.
+      - Several partitions may have same "vg_name"
+    - `lv_name` (required)
+      - Unique logical volume name of the partition.
+Example:
+```yaml
+partitions:
+    - mountpoint: /boot
+      size: 128
+      filesystem: ext4
+    - mountpoint: /
+      size: 0
+      filesystem: ext4
+      lvm:
+          vg_name: vg_root_0
+          lv_name: lv_root_0
+    - size: 0
+      filesystem: swap
+      disk_id: swap
+    - mountpoint: /rpms
+      size: 0
+      lvm:
+          vg_name: vg_rpm_0
+          lv_name: lv_rpm_0
+      disk_id: rpms
+      fs_options:
+          - noauto
+```
