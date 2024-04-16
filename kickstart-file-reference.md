@@ -211,7 +211,7 @@ Example:
 partition_type: msdos
 ```
 
-### `partitions` (optional)
+## `partitions` (optional)
 - Contains list of partitions to create.
 - Each partition is a dictionary of the following items:
  - `filesystem` (optional)
