@@ -466,3 +466,22 @@ password:
     text: changeme
     age: 0
 ```
+## `postinstall` (optional)
+- Contains a list of lines to be executed as a single script on
+ the target after installation.
+
+Example:
+```yaml
+postinstall":
+  - #!/bin/sh
+  - echo \"Hello World\" > /etc/postinstall
+```
+## `postinstallscripts` (optional)
+- Contains list of scripts to execute on the target after installation.
+- Scripts will be looked up in `search_path` list.
+
+Example:
+```yaml
+postinstallscripts:
+  - rpi3-custom-patch.sh
+```
