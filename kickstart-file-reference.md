@@ -437,3 +437,32 @@ network:
           - vmware.com
           - eng.vmware.com
 ```
+
+## `password` (optional)
+- Set root password. It is dictionary of the following items:
+  - _"text"_ (required) password plain text (_"crypted"_ : _false_)
+  or encrypted (_"crypted"_: _true_)
+  - _"crypted"_ (required) Hint on how to interpret "text" content.
+  - _"age"_ (optional) Set password expiration date. If not set, then
+  used Photon OS default password aging value.
+  - **Value:** integer. Meanings:
+    - Any positive number - password will be expired in
+    so many days from today.
+    - Zero (0) - marks password as already expired. root
+    will be asked to change current password during the
+    first login.
+    - Minus one (-1) - removes root password expiration date.
+  - **Default value:**
+```yaml
+password:
+    crypted": true,
+    text: "*"
+```
+
+Example:
+```yaml
+password:
+    crypted: False
+    text: changeme
+    age: 0
+```
