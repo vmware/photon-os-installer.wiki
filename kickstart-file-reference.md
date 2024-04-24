@@ -1,6 +1,6 @@
 The kickstart file defines a Photon image. It can be used in an ISO installation, or "offline" to build Photon images from scratch.
 
-The kickstart file follows the `yaml` syntax, and can be written in `json` (which is a subset of `yaml`).
+The kickstart file follows the `yaml` syntax and can be written in `json` (which is a subset of `yaml`).
 
 These are the options:
 
@@ -31,9 +31,9 @@ Sets the boot type to support: EFI, BIOS or both.
   - ***Acceptable values:*** `bios`, `efi`, `dualboot`
   - ***Default value:*** `dualboot` for `x86_64` and `efi` for `aarch64`
 
-- `bios` will add special partition (very first) for first stage grub.
+- `bios` will add a special partition (very first) for first stage grub.
 - `efi` will add ESP (Efi Special Partition), format is as FAT and copy
-there EFI binaries including grub.efi
+their EFI binaries including grub.efi
 - `dualboot` will add two extra partitions for `bios` and `efi` modes.
   - This target will support both modes that can be switched in bios
 settings without extra actions in the OS.
@@ -90,7 +90,7 @@ disks:
 ```
 
 ## `eject_cdrom` (optional)
-- Eject or not cdrom after installation completed.
+- Eject or not cdrom after installation is completed.
   - **Boolean:** _true_ or _false_
   - **Default value:** true
 
@@ -100,7 +100,7 @@ eject_cdrom: False
 ```
 
 ## `docker` (optional)
-Allows installation of docker images. Contain a dictionary with one item `images`, which contains a list of configurations. Each configuration items contains a dict with the required field `method`, which can set to either `pull` or `load`. If the method is `load`, the configuration requires another field `filename` containing an absolute path or a relative path from the current working directory to a docker image that was created using `docker save`. If the method is `pull`, the configuration requires another field `image` containg a docker image name that will be pulled using `docker pull` from a docker registry.
+Allows installation of docker images. Contain a dictionary with one item `images`, which contains a list of configurations. Each configuration item contains a dict with the required field `method`, which can be set to either `pull` or `load`. If the method is `load`, the configuration requires another field `filename` containing an absolute path or a relative path from the current working directory to a docker image that was created using `docker save`. If the method is `pull`, the configuration requires another field `image` containing a docker image name that will be pulled using `docker pull` from a docker registry.
 
 Example:
 ```
@@ -142,9 +142,9 @@ log_level: debug
 ```
 
 ## `ostree` (optional)
-- Atomic flavour of Photon OS.
+- Atomic flavor of Photon OS.
 - Define the type of repo data used for installing the OS
-- There are two type:
+- There are two types:
   1. Default Repo(comes with ISO)
   2. Custom Repo (Remote server)
   - _"default_repo":_ (required)
@@ -174,7 +174,7 @@ ostree
 ```
 
 ## `packagelist_file`
-Contains file name which has list of packages to install.
+Contains file name which has a list of packages to install.
 
 Example:
 ```yaml
@@ -212,7 +212,7 @@ partition_type: msdos
 ```
 
 ## `partitions` (optional)
-- Contains list of partitions to create.
+- Contains a list of partitions to create.
 - Each partition is a dictionary of the following items:
  - `filesystem` (optional)
   - Filesystem type.
@@ -295,8 +295,8 @@ Example to create subvols:
     - Will logical volume (LVM) for this partition.
     - Value is a dictionary with 2 required keys:
     - _`vg_name` (required)
-      - Name of a virtual group to put current partition into.
-      - Several partitions may have same "vg_name"
+      - Name of a virtual group to put the current partition into.
+      - Several partitions may have the same "vg_name"
     - `lv_name` (required)
       - Unique logical volume name of the partition.
 
@@ -332,10 +332,10 @@ Used to configure the network.
 
  - `version`: Set to "2". If set to "1" the legacy config will be used, see below.
 
- - `hostname`: set the host name.
+ - `hostname`: set the hostname.
 
  - `ethernets` Settings for ethernet interfaces. Each interface has an 'id',
-    which can be any name which may be referenced for example for VLANs. Can
+    which can be any name that may be referenced for example for VLANs. It can
     be the interface name.
 
     - Within any `id`:
@@ -362,7 +362,7 @@ Used to configure the network.
    - `id`: the VLAN id (integer in the range 1..4094)
 
    - `link` : the id of the ethernet interface to use, from the "ethernets"
-    configured. Note that the interface needs a "name" (without wildcards) in it's "match".
+    configured. Note that the interface needs a "name" (without wildcards) in its "match".
     For example `"match":"eth0"` is allowed, but `"match":"e*"` is not, or just a macaddress is not allowed.
 
 Example:
