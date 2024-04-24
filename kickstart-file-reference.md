@@ -499,3 +499,26 @@ preinstall
   - ondisk=$(ls -lh /dev/disk/by-path/ | grep 'scsi-0:0:1:0' | cut -d' ' -f 9)
   - export DISK="/dev/disk/by-path/$ondisk"
 ```
+
+## `preinstallscripts` (optional)
+- Contains list of scripts to execute on the target before installation starts.
+- Scripts will be looked up in `search_path` list.
+
+Example:
+```yaml
+preinstallscripts
+  - find_disk.sh
+```
+
+## `public_key` (optional)
+To inject entry to authorized_keys as a string. Setting this variable enables root login in sshd config.
+
+## `search_path` (optional)
+List of directories to search for additional files and scripts.
+
+Example:
+```yaml
+search_path:
+  - /home/user
+  - /tmp
+```
