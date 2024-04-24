@@ -485,3 +485,17 @@ Example:
 postinstallscripts:
   - rpi3-custom-patch.sh
 ```
+## `preinstall` (optional)
+- Contains list of lines to be executed as a single script on
+ the target before installation starts.
+- if ks file defines any value($VALUE) that need to be populated dynamically
+ during runtime then it should be determined and exported in preinstall script.
+
+Example:
+```yaml
+disk: $DISK
+preinstall
+  - #!/bin/sh",
+  - ondisk=$(ls -lh /dev/disk/by-path/ | grep 'scsi-0:0:1:0' | cut -d' ' -f 9)
+  - export DISK="/dev/disk/by-path/$ondisk"
+```
