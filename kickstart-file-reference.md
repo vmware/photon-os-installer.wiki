@@ -379,3 +379,61 @@ network:
                 name: eth0
             dhcp4: True
 ```
+
+Example using DHCP on any physical interface with a name starting with "e" (for example "eth0" or "ens33"):
+```yaml
+network:
+    version: 2
+    hostname: photon-machine
+    ethernets:
+        id0:
+            match:
+                name: "e*"
+            dhcp4: True
+```
+Example with the first physical interfaces identified by their MAC address, the second by its name and a VLAN interface using the second physical interface:
+```yaml
+network:
+  version: '2'
+  hostname: photon-machine
+  ethernets:
+    id0:
+      match:
+        macaddress: '11:22:33:44:55:66'
+      addresses:
+        - 192.168.2.58/24
+      gateway: 192.168.2.254
+    nameservers:
+      addresses:
+        - 8.8.8.8
+        - 8.8.4.4
+      search:
+        - vmware.com
+        - eng.vmware.com
+    id1:
+      match:
+        name: eth1
+      addresses:
+        - 192.168.4.58/24
+      nameservers:
+        addresses:
+          - 8.8.8.8
+          - 8.8.4.4
+        search:
+          - vmware.com
+          - eng.vmware.com
+  vlans:
+    vlan0:
+      id: 100
+      link: id1
+      addresses:
+        - 192.168.100.58/24
+      gateway: 192.168.100.254
+      nameservers:
+        addresses:
+          - 8.8.8.8
+          - 8.8.4.4
+        search:
+          - vmware.com
+          - eng.vmware.com
+```
