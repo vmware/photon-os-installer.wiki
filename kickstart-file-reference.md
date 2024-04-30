@@ -534,3 +534,16 @@ search_path:
   - /home/user
   - /tmp
 ```
+
+## `repos`
+Sets the repositories used for package installation. This is a dictionary with the repo names as keys, containing the repository configurations. The same options as in https://github.com/vmware/tdnf/wiki/Repository-Configuration can be used. The variables `$releasever` and `$basearch` can be used for `baseurl`.
+
+Example:
+```yaml
+repos:
+    photon:
+        name: "Photon 4.0"
+        baseurl: https://artifactory.eng.vmware.com/artifactory/photonos-rpm-local/$releasever/photon_updates_$releasever_$basearch/
+        enabled: 1
+        gpgcheck: 0
+```
