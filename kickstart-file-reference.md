@@ -592,4 +592,4 @@ search_path:
 ```
 
 ## `tdnf_cachedir` (optional)
-If set, this directory will be used as the cache dir for `tdnf`. This is useful if the cache can be reused for another image build, or the cached packages can be used for other purposes.
+If set, this directory will be used as the cache dir for `tdnf`. This is useful if the cache can be reused for another image build, or the cached packages can be used for other purposes. It may also save using space in the compressed disk image because the packages will never be written to it, which may consume space even if the files are deleted but the unused blocks are not zero'ed.
