@@ -25,6 +25,20 @@ Same as `packages`, see below.
 
 Provide a path containing additional RPMS that are to be bundled into the image.
 
+## `ansible`
+
+A list of configurations to run ansible scripts on the image.
+Example:
+```yaml
+ansible:
+    - playbook: /usr/share/ansible/stig-hardening/playbook.yml
+      logfile: ansible-stig.log
+      verbosity: 2
+      extra-vars: "@/usr/share/ansible/stig-hardening/vars-chroot.yml"
+      skip-tags:
+          - PHTN-50-000245
+```
+
 ## `bootmode` (optional)
 Sets the boot type to support: EFI, BIOS or both.
 
@@ -152,6 +166,16 @@ live: False
 ```yaml
 log_level: debug
 ```
+
+## `manifest_file` (optional)
+Name of the manifest file. The installer will create a manifest file containing the configuration file used, the list of packages installed (including their versions), the partitions created and other information. The file will be compressed and copied to `/var/log/poi` inside the final image.
+
+## `no_unmount` (default: `False`, optional)
+If set to `True`, directories will not be unmounted when finished. Used for debugging purposes. It is recommended to use:
+```yaml
+no_unmount: --param unmount=False
+```
+and run the installer with `--param=True` to set this flag, to avoid saving (and maybe delivering) a config file with the option set.
 
 ## `ostree` (optional)
 - Atomic flavor of Photon OS.
@@ -566,3 +590,6 @@ search_path:
   - /home/user
   - /tmp
 ```
+
+## `tdnf_cachedir` (optional)
+If set, this directory will be used as the cache dir for `tdnf`. This is useful if the cache can be reused for another image build, or the cached packages can be used for other purposes.
