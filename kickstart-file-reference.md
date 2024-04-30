@@ -121,6 +121,18 @@ Example:
 hostname: photon-machine
 ```
 
+## `linux_flavor` (optional)
+Sets the package name used for the kernel.
+```yaml
+linux_flavor: linux
+```
+
+## `linux_flavor_<arch>` (optional)
+Sets the package name used for the kernel, specific for an architecture. This takes precedence over `linux_flavor` for the given architecture.
+```yaml
+linux_flavor_aarch64: linux
+```
+
 ## `live` (optional)
 - Should be set to false if target system will not be run on
  host machine. When it set to false, installer will not add EFI boot
