@@ -186,7 +186,7 @@ ostree
 ```
 
 ## `packagelist_file`
-Contains file name which has a list of packages to install.
+Contains file name which has a list of packages to install. See also `packagelist_files` below.
 
 Example:
 ```yaml
@@ -203,8 +203,27 @@ packagelist_files:
   - packages_stig.json
 ```
 
+A package list file is a file in json format, containing a dictionary with the key `packages`, with a list of packages. Example:
+```json
+{
+    "packages": [
+        "acl",
+        "bc",
+        "bridge-utils",
+        ...
+    ]
+}
+```
+Architecture specific packages can be specified with `packages_<arch>`, for example:
+```json
+...
+    "packages_x86_64": ["linux"]
+}
+```
+Other keys can be present but will be ignored.
+
 ## `packages`
-Contains list of packages to install.
+Contains list of packages to install. Similar to specifying file(s) with a list of packages with `packagelist_files`, but inline.
 
 Example:
 ```yaml
