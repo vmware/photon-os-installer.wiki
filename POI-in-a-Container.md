@@ -47,7 +47,7 @@ sudo docker run --rm --privileged -v/dev:/dev -v$(pwd):/workdir -v /home/okurth/
 ```
 
 ## Create an Image
-The container needs to be invoked with the arguments `--privileged -v/dev:/dev` to be able to access the loop device. The repository is expected to be mounted to `/repo`, but can be overridden with `--repo-paths`.
+The container needs to be invoked with the arguments `--privileged -v/dev:/dev` to be able to access the loop device. The repository is expected to be mounted to `/repo`, but can be overridden with `--repo-paths`. If not repositories shall be set, set it to an empty value: `--repo-paths=`. This is useful if repositories are configured in the ks file.
 
 Usage:
 ```
