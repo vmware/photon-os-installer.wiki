@@ -126,6 +126,11 @@ docker:
           filename: photon-installer.tar
 ```
 
+Additional options for each image:
+
+- `tags` is a list of tags to be added to the image
+- `drop-tags` (boolean) will remove the original name tag of the image. Note that if `True`, at least one tag needs to be set with `tags` or the image will be removed.
+
 ## `hostname` (optional)
 - Set target host name.
   - **Default value:** "photon-_randomized-string_"
