@@ -1,6 +1,6 @@
 # Kickstart Configuration
 
-## When should I use `packages` and when should I use `packageslist_files` (or packagelist_file`)?
+## When should I use `packages` and when should I use `packageslist_files` (or `packagelist_file`)?
 
 It's up to you. Using the file list will give you the option to swap out, or dynamically change the file. It also makes the configuration more structured. The list of packages can be long, and would clutter the main config file.
 
