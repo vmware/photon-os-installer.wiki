@@ -571,7 +571,18 @@ preinstallscripts
 ```
 
 ## `public_key` (optional)
-To inject entry to authorized_keys as a string. Setting this variable enables root login in sshd config.
+A dictionary with keys `reason` and `key`. The `reason` MUST be set, but any string is allowed. This is meant as a reminder - for example, it can be "for debugging", in which case it should be removed for a final product. Or it can be "used by foobar", which may be a legitimate reason to have this key, and is used in the final product.
+
+The `key` is the actual key.
+
+If this is set, root login in `/etc/ssh/sshd_config` will be enabled by setting `PermitRootLogin yes`.
+
+Example:
+```
+public_key:
+    reason: temporary key for debugging, please remove
+    key: ssh-ed25519 AAAAxxxxx okurth@somecomputer.bar.com
+```
 
 ## `repos`
 Sets the repositories used for package installation. This is a dictionary with the repo names as keys, containing the repository configurations. The same options as in https://github.com/vmware/tdnf/wiki/Repository-Configuration can be used. The variables `$releasever` and `$basearch` can be used for `baseurl`.
