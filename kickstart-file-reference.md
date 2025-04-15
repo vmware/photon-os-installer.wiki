@@ -607,5 +607,29 @@ search_path:
   - /tmp
 ```
 
+## `security` (optional)
+Set SELinux and FIPS settings.
+
+Example:
+```
+security:
+    selinux: permissive
+    fips: True
+```
+`selinux` can be set to `enforcing`, `permissive`, `disabled` or `null`.
+`fips` can be set to `False`, `True` or `null`.
+
+If `selinux` is set to any value, the package `selinux-policy` will be installed.
+If `selinux` is set to a value other than `null`, `SELINUX` in `/etc/selinux/config` will be set to that value.
+If `selinux` is set to `permissive` or `enforcing`, the kernel command line will get the parameters `security=selinux selinux=1`
+
+If `fips` is set to any value, the package `openssl-fips-provider` will be installed.
+If `fips` is set to `True`, `fips=1` will be set in the kernel command line.
+
+The kernel command line will be set in `/boot/grub2/grub.cfg`.
+
+
+See also https://vmware.github.io/photon/docs-v4/administration-guide/support-for-selinux/ and https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/4/html/reference_guide/s2-selinux-files-etc#s3-SELinux-files-etc-sysconfig-selinux .
+
 ## `tdnf_cachedir` (optional)
 If set, this directory will be used as the cache dir for `tdnf`. This is useful if the cache can be reused for another image build, or the cached packages can be used for other purposes. It may also save using space in the compressed disk image because the packages will never be written to it, which may consume space even if the files are deleted but the unused blocks are not zero'ed.
