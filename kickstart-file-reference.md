@@ -57,6 +57,27 @@ Example:
     bootmode: bios
 ```
 
+## `build_mounts`
+
+Directories that will be bind mounted into the target filesystem just after all other filesystems are mounted, and unmounted just before all other filesystems are unmounted again. The mounted directories will only be available during build time.
+This is to allow accessing additional files from the host without copying them.
+Configuration:
+
+```
+build_mounts:
+    source_dir: /dest_dir
+```
+
+For example:
+
+```
+build_mounts:
+    extras: /tmp/extras
+```
+
+The source directory is relative to the host (or in case of the build container, the container running the installer). The destination directory is relative to the target filesystem.
+If the target directory does not exist, it will be created. However, it will not be removed after unmounting and, therefore, may linger as an empty directory. Therefore, unless that is acceptable, it is recommended to use a subdirectory of `/tmp` that will not persist or reuse a directory that is expected to exist but empty (like `/mnt/cdrom`).
+
 ## `disk`
 
 Deprecated, use `disks`.
