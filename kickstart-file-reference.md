@@ -311,6 +311,11 @@ partition_type: msdos
   - `sizepercent`:
     - Size of the partition in percent of the total disk space.
     - Only one of `size` and `sizepercent` can be set per partition.
+  - `ab`:
+    A boolean (default: `False`). When set, a "shadow" partition will be created.
+    This feature enables the system to create a shadow partition (snapshot of user-defined partition) of a user defined partition.
+    This is required to support the system upgrade/rollback functionality via AB System Upgrade mechanism.
+    Note that the space set is per individual partition. So if the size is for example set to 128 MB, a total of 256 MB will be used.
 
 Examples:
 
