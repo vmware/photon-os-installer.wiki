@@ -124,16 +124,6 @@ disks:
         size: 100000
 ```
 
-## `eject_cdrom` (optional)
-- Eject or not cdrom after installation is completed.
-  - **Boolean:** _true_ or _false_
-  - **Default value:** true
-
-Example:
-```yaml
-eject_cdrom: False
-```
-
 ## `docker` (optional)
 Allows installation of docker images. Contain a dictionary with one item `images`, which contains a list of configurations. Each configuration item contains a dict with the required field `method`, which can be set to either `pull` or `load`. If the method is `load`, the configuration requires another field `filename` containing an absolute path or a relative path from the current working directory to a docker image that was created using `docker save`. If the method is `pull`, the configuration requires another field `image` containing a docker image name that will be pulled using `docker pull` from a docker registry.
 
@@ -151,6 +141,27 @@ Additional options for each image:
 
 - `tags` is a list of tags to be added to the image
 - `drop-tags` (boolean) will remove the original name tag of the image. Note that if `True`, at least one tag needs to be set with `tags` or the image will be removed.
+
+## `eject_cdrom` (optional)
+- Eject or not cdrom after installation is completed.
+  - **Boolean:** _true_ or _false_
+  - **Default value:** true
+
+Example:
+```yaml
+eject_cdrom: False
+```
+
+## `environment` (optional)
+Set environment variables with a dictionary that will be available in scripts. Example:
+```
+environment:
+  CUSTOM_VAR1: "value1"
+  CUSTOM_VAR2: "value2"
+  BUILD_NUMBER: "12345"
+  DEPLOYMENT_ENV: "production"
+  INSTALL_SOURCE: "automated"
+```
 
 ## `hostname` (optional)
 - Set target host name.
