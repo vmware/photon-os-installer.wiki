@@ -163,6 +163,23 @@ environment:
   INSTALL_SOURCE: "automated"
 ```
 
+## `firstboot` (optional)
+Add scripts that will run on first boot, that is the first time the built appliance will power on.
+
+POI creates a marker file `/etc/firstboot.to_be_run`, and a `systemd` service with a condition on that file's existence.
+On first boot, the service starts, and runs scripts in `/etc/firstboot.d/` via `ExecStart`. When scripts have been run, the marker file will be deleted via `ExecStartPost`. On any subsequent boot, the service will not be started because the marker file does not exist anymore.
+
+Configuration:
+In the ks file, scripts can be added as a list under scripts under firstboot, like:
+
+```
+firstboot:
+    scripts:
+        - firstboot-test.sh
+```
+
+Scripts must be executable and have the extension .sh.
+
 ## `hostname` (optional)
 - Set target host name.
   - **Default value:** "photon-_randomized-string_"
