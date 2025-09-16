@@ -581,8 +581,7 @@ password:
     age: 0
 ```
 ## `postinstall` (optional)
-- Contains a list of lines to be executed as a single script on
- the target after installation.
+Contains a list of lines to be executed as a single script on the target after installation. The commands will run chrooted in the target.
 
 Example:
 ```yaml
@@ -591,8 +590,9 @@ postinstall":
   - echo \"Hello World\" > /etc/postinstall
 ```
 ## `postinstallscripts` (optional)
-- Contains list of scripts to execute on the target after installation.
-- Scripts will be looked up in `search_path` list.
+Contains list of scripts to execute on the target after installation. Similar as for `postinstall` (see above) the commands will run chrooted in the target.
+
+Scripts will be looked up in `search_path` list.
 
 Example:
 ```yaml
@@ -600,10 +600,14 @@ postinstallscripts:
   - rpi3-custom-patch.sh
 ```
 ## `preinstall` (optional)
-- Contains list of lines to be executed as a single script on
- the target before installation starts.
-- if ks file defines any value($VALUE) that need to be populated dynamically
- during runtime then it should be determined and exported in preinstall script.
+Contains list of lines to be executed as a single script on the target before installation starts.
+The commands will *not* run in a chroot, because at this stage there is no shell yet installed. To access that target file system, use the pre-defined shell variable `POI_ROOT`. For example, to create a directory, do:
+```yaml
+preinstall:
+   - mkdir ${POI_ROOT}/opt
+```
+
+Can set shell variables that will can be used in other places.
 
 Example:
 ```yaml
@@ -615,8 +619,9 @@ preinstall
 ```
 
 ## `preinstallscripts` (optional)
-- Contains list of scripts to execute on the target before installation starts.
-- Scripts will be looked up in `search_path` list.
+This contains list of scripts to execute on the target before installation starts. Execution is similar to `preinstall`, see above.
+
+Scripts will be looked up in `search_path` list.
 
 Example:
 ```yaml
