@@ -180,6 +180,19 @@ firstboot:
 
 Scripts must be executable and have the extension .sh.
 
+## `grub` (optional)
+Grub configuration, for user and password for grub:
+
+Example:
+```
+grub:
+    user: admin
+    password_pbkdf2: grub.pbkdf2.sha512.10000. ...
+```
+The password hash must be generated with `grub2-mkpasswd-pbkdf2`, a plain text password is not allowed in the ks file.
+
+By default, the password hash will be set to `grub.pbkdf2.sha512.10000.REPLACEWITHHASH` which is impossible to generate with any password. So the password will have to be set by logging in as root and replacing the password in the `grub.cfg` file.
+
 ## `hostname` (optional)
 - Set target host name.
   - **Default value:** "photon-_randomized-string_"
